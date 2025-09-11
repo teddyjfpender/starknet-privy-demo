@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: Inter, system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-colors duration-200;
+  }
+  
+  .btn-primary {
+    @apply btn bg-starknet-blue text-white hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-gray-200 text-gray-900 hover:bg-gray-300;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md border border-gray-200 p-6;
+  }
+}
+
+/* Arcade-style red circular button and ring */
+.arcade-btn {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 9999px;
+  background: #ef4444; /* red-500 */
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  transition: transform 120ms ease, filter 120ms ease;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+.arcade-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.arcade-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.arcade-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.arcade-ring {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 10rem;
+  height: 10rem;
+  padding: 0.75rem;
+  border-radius: 9999px;
+  border: 4px solid rgba(0,0,0,0.06);
+  background: transparent;
+}
