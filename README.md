@@ -64,8 +64,8 @@ PORT=3000
 CLIENT_URL=http://localhost:3001
 
 # Starknet
-# Example: Voyager Sepolia JSON-RPC (use any provider)
-RPC_URL=https://rpc.sepolia.voyager.online
+# Example: Voyager/Alchemy RPC (use any Starknet RPC provider)
+RPC_URL=Voyager/Alchemy
 READY_CLASSHASH=0x...
 
 # Privy server credentials
