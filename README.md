@@ -10,7 +10,7 @@ The project is split into two independent apps:
 ## Project Structure
 
 ```
-ready_wallet_demo/
+starknet-privy-demo/
 ├─ api/                # Express backend (starknet.js)
 │  ├─ server.ts        # App entry
 │  ├─ src/             # Routes, libs, middleware
@@ -64,7 +64,8 @@ PORT=3000
 CLIENT_URL=http://localhost:3001
 
 # Starknet
-RPC_URL=https://starknet-sepolia.public.blastapi.io/rpc/v0_8
+# Example: Voyager Sepolia JSON-RPC (use any provider)
+RPC_URL=https://rpc.sepolia.voyager.online
 READY_CLASSHASH=0x...
 
 # Privy server credentials
@@ -87,13 +88,18 @@ Client minimal .env.local
 
 ```env
 NEXT_PUBLIC_PRIVY_APP_ID=your_privy_app_id
-NEXT_PUBLIC_API_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:3000  # no trailing slash
 
 # Counter (UI uses this if API did not set COUNTER_CONTRACT_ADDRESS)
 NEXT_PUBLIC_CONTRACT_ADDRESS=0x...
 
-# Optional explorer base (defaults to Voyager Sepolia)
+# Optional explorer bases (defaults to Voyager Sepolia)
 # NEXT_PUBLIC_EXPLORER_TX_BASE=https://sepolia.voyager.online/tx
+# NEXT_PUBLIC_EXPLORER_ADDR_BASE=https://sepolia.voyager.online/contract
+
+# Optional: Privy login methods (comma-separated; defaults to email only)
+# e.g., email,google or email,google,twitter,discord
+# NEXT_PUBLIC_PRIVY_LOGIN_METHODS=email
 ```
 
 Environment loading for API
@@ -110,48 +116,6 @@ Environment loading for API
 - Counter: A simple contract used for demo. The UI polls `get_counter(user)` every second and sends `increase_counter` when you click Increase.
 - Safety: The Increase button is disabled until the wallet is deployed.
 
-## Verify With cURL
-
-Create wallet
-
-```bash
-curl -X POST http://localhost:3000/privy/create-wallet \
-  -H 'Content-Type: application/json' \
-  -d '{"ownerId":"<privy_user_id>","chainType":"starknet"}'
-```
-
-Get public key
-
-```bash
-curl -X POST http://localhost:3000/privy/public-key \
-  -H 'Content-Type: application/json' \
-  -d '{"walletId":"<wallet_id>"}'
-```
-
-Deploy Ready account (requires user JWT)
-
-```bash
-curl -X POST http://localhost:3000/privy/deploy-wallet \
-  -H 'Authorization: Bearer <user_jwt>' \
-  -H 'Content-Type: application/json' \
-  -d '{"walletId":"<wallet_id>"}'
-```
-
-Read counter
-
-```bash
-curl "http://localhost:3000/privy/counter?contract=<counter_addr>&user=<ready_addr>"
-``;
-
-Increase counter (requires user JWT)
-
-```bash
-curl -X POST http://localhost:3000/privy/increase-counter \
-  -H 'Authorization: Bearer <user_jwt>' \
-  -H 'Content-Type: application/json' \
-  -d '{"walletId":"<wallet_id>","contractAddress":"<counter_addr>","wait":true}'
-```
-
 ## Demo Flow
 
 - Login with Privy on the frontend.
@@ -164,11 +128,18 @@ curl -X POST http://localhost:3000/privy/increase-counter \
 
 - POST `/privy/create-wallet`
 - POST `/privy/public-key`
-- GET  `/privy/user-wallets?userId=…`
+- GET `/privy/user-wallets?userId=…`
 - POST `/privy/deploy-wallet`
 - POST `/privy/execute`
 - POST `/privy/increase-counter`
-- GET  `/privy/counter?contract=…&user=…`
+- GET `/privy/counter?contract=…&user=…`
+
+## Future Work
+
+- Return user ID and wallet details from the API when not present in client localStorage (bootstrap state on first load).
+- Implement session keys to improve security and UX for repeated actions.
+- Integrate KYC and fiat onramping using MoonPay.
+- Add optional social logins (Google, Twitter, Discord) with an env-controlled toggle.
 
 ## License
 

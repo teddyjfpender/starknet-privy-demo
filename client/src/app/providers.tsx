@@ -15,11 +15,16 @@ export function Providers({ children }: { children: React.ReactNode }) {
     },
   }))
 
+  const loginMethods = (process.env.NEXT_PUBLIC_PRIVY_LOGIN_METHODS || 'email')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean) as any
+
   return (
     <PrivyProvider
       appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID || 'demo-app-id'}
       config={{
-        loginMethods: ['email', 'google', 'twitter', 'discord'],
+        loginMethods,
         appearance: {
           theme: 'light',
           accentColor: '#0C0C4F',

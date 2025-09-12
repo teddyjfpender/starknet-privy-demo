@@ -13,3 +13,8 @@ export function txExplorerUrl(txHash: string): string {
   return `${clean}/${txHash}`
 }
 
+export function addressExplorerUrl(address: string): string {
+  const base = process.env.NEXT_PUBLIC_EXPLORER_ADDR_BASE || 'https://sepolia.voyager.online/contract'
+  const clean = base.endsWith('/') ? base.slice(0, -1) : base
+  return `${clean}/${address}`
+}
