@@ -330,7 +330,11 @@ router.post("/increase-counter", async (req: Request, res: Response) => {
           [call],
           paymasterDetails
         );
-        maxFee = est.suggested_max_fee_in_gas_token;
+        const withMargin15 = (v: any) => {
+          const bi = BigInt(v.toString());
+          return (bi * 3n + 1n) / 2n; // ceil(1.5x)
+        };
+        maxFee = withMargin15(est.suggested_max_fee_in_gas_token);
       }
       const result: any = await account.executePaymasterTransaction(
         [call],
