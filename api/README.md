@@ -39,6 +39,7 @@ Optional
 - PRIVY_WALLET_POLICY_ID – Policy id to apply on wallet creation
 - PORT – default 3000
 - CLIENT_URL – default http://localhost:3001
+  - In production, set this to your deployed frontend origin (e.g., https://your-app.vercel.app) for CORS
 - COUNTER_CONTRACT_ADDRESS – default contract used by increase-counter (and as fallback for counter)
 - COUNTER_ENTRYPOINT_GET – overrides read entrypoint name (default get_counter)
 - COUNTER_ENTRYPOINT_INCREASE – overrides write entrypoint name (default increase_counter)
@@ -60,7 +61,8 @@ Example .env (minimal)
 ```env
 PORT=3000
 CLIENT_URL=http://localhost:3001
-RPC_URL=https://starknet-sepolia.public.blastapi.io/rpc/v0_8
+# Example: Voyager Sepolia JSON-RPC (use any Starknet RPC provider)
+RPC_URL=https://rpc.sepolia.voyager.online
 READY_CLASSHASH=0x...
 PRIVY_APP_ID=your_app_id
 PRIVY_APP_SECRET=your_app_secret

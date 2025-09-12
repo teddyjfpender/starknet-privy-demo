@@ -28,6 +28,15 @@ starknetConfig.set('resourceBoundsOverhead', {
 const app = express()
 const PORT = Number(process.env.PORT || 3000)
 
+app.use((req, _res, next) => {
+  if (typeof req.url === 'string' && req.url.includes('//')) {
+    const [p, q] = req.url.split('?')
+    const normalized = p.replace(/\/{2,}/g, '/')
+    req.url = q ? `${normalized}?${q}` : normalized
+  }
+  next()
+})
+
 app.use(
   cors({
     origin: process.env.CLIENT_URL || 'http://localhost:3001',

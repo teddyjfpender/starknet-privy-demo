@@ -5,7 +5,7 @@ import LoginButton from "@/components/LoginButton";
 import { useEffect, useState } from "react";
 import { useCounter } from "@/hooks/useCounter";
 import { toast } from "react-toastify";
-import { formatStarknetAddress, txExplorerUrl } from "@/utils/format";
+import { formatStarknetAddress, txExplorerUrl, addressExplorerUrl } from "@/utils/format";
 import { STORAGE_KEYS } from "@/utils/storage";
 
 export default function Home() {
@@ -28,7 +28,7 @@ export default function Home() {
   }> | null>(null);
 
   const hasWallet = !!(walletId || walletAddress || publicKey);
-  const baseApi = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
+  const baseApi = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000").replace(/\/+$/, "");
   const defaultCounterAddress =
     process.env.NEXT_PUBLIC_CONTRACT_ADDRESS ||
     process.env.NEXT_PUBLIC_COUNTER_CONTRACT ||
@@ -168,9 +168,7 @@ export default function Home() {
       setTxHash(null);
       setCreating(true);
       const resp = await fetch(
-        `${
-          process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000"
-        }/privy/create-wallet`,
+        `${baseApi}/privy/create-wallet`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -216,9 +214,7 @@ export default function Home() {
         return;
       }
       const resp = await fetch(
-        `${
-          process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000"
-        }/privy/deploy-wallet`,
+        `${baseApi}/privy/deploy-wallet`,
         {
           method: "POST",
           headers: {
@@ -230,9 +226,37 @@ export default function Home() {
       );
       const data = await resp.json().catch(() => ({}));
       if (!resp.ok) throw new Error(data?.error || "Deploy failed");
-      setTxHash(data.transactionHash || null);
-      setWalletAddress(formatStarknetAddress(data.address) || walletAddress);
-      setPublicKey(data.publicKey || publicKey);
+      const deployedAddress: string | null = formatStarknetAddress(data.address) || null;
+      const tx = data.transactionHash || null;
+      setTxHash(tx);
+      if (deployedAddress) setWalletAddress(deployedAddress);
+      if (data.publicKey) setPublicKey(data.publicKey);
+      // Show toast with a link to the deployment transaction on Voyager (fallback to address link)
+      try {
+        if (tx) {
+          const url = txExplorerUrl(tx);
+          toast.success(
+            <span>
+              Wallet deployed. View tx:{" "}
+              <a className="underline" href={url} target="_blank" rel="noreferrer">
+                {tx.slice(0, 10)}…
+              </a>
+            </span>,
+            { autoClose: 6000 }
+          );
+        } else if (deployedAddress) {
+          const url = addressExplorerUrl(deployedAddress);
+          toast.success(
+            <span>
+              Wallet deployed: {" "}
+              <a className="underline" href={url} target="_blank" rel="noreferrer">
+                {deployedAddress.slice(0, 10)}…
+              </a>
+            </span>,
+            { autoClose: 6000 }
+          );
+        }
+      } catch {}
       try {
         window.localStorage.setItem("starknet_deployed_wallet_id", id);
         setDeployed(true);
@@ -472,11 +496,19 @@ export default function Home() {
                   </div>
                   <div>
                     <span className="font-medium">Address:</span>{" "}
-                    <span className="font-mono break-all">
-                      {walletAddress
-                        ? formatStarknetAddress(walletAddress)
-                        : "-"}
-                    </span>
+                    {walletAddress ? (
+                      <a
+                        className="font-mono break-all underline"
+                        href={addressExplorerUrl(formatStarknetAddress(walletAddress)!)}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="View wallet address on Voyager"
+                      >
+                        {formatStarknetAddress(walletAddress)}
+                      </a>
+                    ) : (
+                      <span className="font-mono break-all">-</span>
+                    )}
                   </div>
                   <div>
                     <span className="font-medium">Public Key:</span>{" "}
@@ -487,14 +519,7 @@ export default function Home() {
                   
                 </div>
 
-                {txHash && (
-                  <div className="mt-4 text-sm">
-                    <div>
-                      <span className="font-medium">Deployment Tx:</span>{" "}
-                      <span className="font-mono break-all">{txHash}</span>
-                    </div>
-                  </div>
-                )}
+                {/* Deployment Tx removed from inline UI; shown via toast */}
                 {error && (
                   <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-700">
                     {error}

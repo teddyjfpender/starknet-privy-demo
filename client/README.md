@@ -27,13 +27,18 @@ Edit `.env.local` with your configuration:
 NEXT_PUBLIC_PRIVY_APP_ID=your_privy_app_id_here
 
 # Backend API URL
-NEXT_PUBLIC_API_URL=http://localhost:3000
+NEXT_PUBLIC_API_URL=http://localhost:3000  # no trailing slash
 
 # Counter demo (read + write)
 NEXT_PUBLIC_CONTRACT_ADDRESS=0x... # counter contract address
 
-# (Optional) Explorer base for tx links
+# (Optional) Explorer bases (defaults to Voyager Sepolia)
 # NEXT_PUBLIC_EXPLORER_TX_BASE=https://sepolia.voyager.online/tx
+# NEXT_PUBLIC_EXPLORER_ADDR_BASE=https://sepolia.voyager.online/contract
+
+# (Optional) Privy login methods to display (comma-separated)
+# Defaults to email only. Options include: email, google, twitter, discord
+# NEXT_PUBLIC_PRIVY_LOGIN_METHODS=email
 ```
 
 ### Run
@@ -51,7 +56,7 @@ Client runs on `http://localhost:3001`
 
 ## Features
 
-- Privy login (embedded wallet)
+- Privy login (embedded wallet; social logins configurable via env)
 - Create Privy Starknet wallet and fetch public key
 - Deploy Ready account via backend (raw_sign; paymaster optional on server)
 - Live counter (polls get_counter(user) every second)
@@ -134,7 +139,8 @@ npm run build
 
 ## Authentication Methods
 
-- Email/Password, Google, Twitter, Discord (configurable in Privy)
+- Default: Email only.
+- Configure social logins by setting `NEXT_PUBLIC_PRIVY_LOGIN_METHODS` (comma-separated), e.g. `email,google` or `email,google,twitter,discord`.
 
 ## License
 

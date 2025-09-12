@@ -10,7 +10,7 @@ export function useCounter(
   userAddress: string | null | undefined,
   opts?: { intervalMs?: number }
 ) {
-  const baseApi = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000'
+  const baseApi = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000').replace(/\/+$/, '')
   const intervalMs = opts?.intervalMs ?? 1000
   return useQuery<CounterData | null>({
     queryKey: ['counter', contractAddress, userAddress],
