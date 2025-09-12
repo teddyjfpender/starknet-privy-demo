@@ -226,18 +226,20 @@ export async function deployReadyAccount({
 
   let maxFee = undefined;
 
-  // Estimate fees if not sponsored
+  // Estimate fees if not sponsored, then apply a 1.5x safety margin to maxFee
   if (!isSponsored) {
     console.log("Estimating fees...");
     const feeEstimation = await account.estimatePaymasterTransactionFee(
       [initialCall],
       paymasterDetails
     );
-    console.log(
-      "Estimated fee:",
-      feeEstimation.suggested_max_fee_in_gas_token.toString()
-    );
-    maxFee = feeEstimation.suggested_max_fee_in_gas_token;
+    const suggested = feeEstimation.suggested_max_fee_in_gas_token;
+    console.log("Estimated fee:", suggested.toString());
+    const withMargin15 = (v: any) => {
+      const bi = BigInt(v.toString());
+      return (bi * 3n + 1n) / 2n; // ceil(1.5x)
+    };
+    maxFee = withMargin15(suggested);
   }
 
   // Execute deployment and initial transaction with paymaster
