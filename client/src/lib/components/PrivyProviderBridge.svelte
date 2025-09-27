@@ -17,6 +17,10 @@
     if (!browser || !container) return;
     // Ensure browser polyfills exist before loading React/Privy
     await import('@/lib/polyfills');
+    // Mute Privy analytics noise in dev (does not affect functionality)
+    if (import.meta.env.DEV) {
+      await import('../dev/mute-privy-analytics');
+    }
 
     const [{ createRoot }, React, privyModule] = await Promise.all([
       import('react-dom/client'),
