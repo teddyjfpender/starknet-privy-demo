@@ -388,18 +388,8 @@
       </div>
     </section>
   {:else}
-    <div class="mx-auto flex w-full max-w-5xl flex-col gap-8">
-      <header class="flex flex-col items-end gap-3 text-right">
-        <div class="rounded-xl bg-white/80 px-4 py-2 shadow">
-          <p class="text-xs uppercase tracking-wide text-slate-500">Signed in as</p>
-          <p class="text-sm font-medium text-slate-800 max-w-sm truncate">{userLabel}</p>
-        </div>
-        <Button.Root class="btn-secondary" type="button" on:click={handleLogout}>
-          Logout
-        </Button.Root>
-      </header>
-
-      <section class="grid gap-8 md:grid-cols-2">
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-8">
+      <section class="grid gap-8 md:grid-cols-2 items-start">
         <article class="card-surface flex flex-col items-center justify-center text-center space-y-6">
           <h2 class="text-lg font-semibold text-slate-700">Counter</h2>
           <div class="text-6xl font-bold text-starknet-blue drop-shadow">
@@ -431,10 +421,18 @@
         </article>
 
         <article class="card-surface space-y-5">
-          <header class="space-y-1">
-            <h2 class="text-lg font-semibold text-slate-800">Wallet actions</h2>
+          <header class="space-y-2">
+            <h2 class="text-lg font-semibold text-slate-800">Wallet</h2>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class={`rounded-full px-2 py-0.5 border ${hasWallet ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
+                {hasWallet ? 'Created' : 'Not created'}
+              </span>
+              <span class={`rounded-full px-2 py-0.5 border ${deployed ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
+                {deployed ? 'Deployed' : 'Not deployed'}
+              </span>
+            </div>
             <p class="text-sm text-slate-600">
-              Use the backend API to create and deploy a Starknet wallet for this Privy user.
+              Create and deploy a Starknet wallet for the current Privy user.
             </p>
           </header>
 
