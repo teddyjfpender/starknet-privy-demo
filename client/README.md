@@ -12,7 +12,7 @@ Next.js frontend for the Ready Wallet demo. It logs in with Privy, calls the bac
 
 ```bash
 cd client
-npm install
+bun install
 ```
 
 ### Configuration
@@ -45,11 +45,11 @@ NEXT_PUBLIC_CONTRACT_ADDRESS=0x... # counter contract address
 
 ```bash
 # Development
-npm run dev
+bun run dev
 
 # Production
-npm run build
-npm start
+bun run build
+bun run start
 ```
 
 Client runs on `http://localhost:3001`
@@ -99,16 +99,16 @@ Notes:
 
 ```bash
 # Development server
-npm run dev
+bun run dev
 
 # Type checking
-npm run type-check
+bun run type-check
 
 # Linting
-npm run lint
+bun run lint
 
 # Build for production
-npm run build
+bun run build
 ```
 
 ## Troubleshooting
@@ -124,7 +124,7 @@ npm run build
 - Backend must be configured with PRIVY_APP_ID/PRIVY_APP_SECRET and READY_CLASSHASH
 
 **Build errors**
-- Run `npm run type-check` to identify TypeScript issues
+- Run `bun run type-check` to identify TypeScript issues
 - Ensure all environment variables are set
 
 **Increase button disabled**

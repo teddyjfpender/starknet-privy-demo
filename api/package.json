@@ -5,8 +5,8 @@
   "main": "dist/server.js",
   "scripts": {
     "start": "node dist/server.js",
-    "dev": "tsx watch src/server.ts",
-    "build": "tsc -p ."
+    "dev": "bunx tsx watch src/server.ts",
+    "build": "bunx tsc -p ."
   },
   "keywords": [
     "starknet",
@@ -35,5 +35,6 @@
     "@types/node": "^22.10.6",
     "tsx": "^4.19.1",
     "typescript": "^5.7.2"
-  }
+  },
+  "packageManager": "bun@1.2.15"
 }

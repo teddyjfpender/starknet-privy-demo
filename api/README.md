@@ -12,16 +12,16 @@ Install and run
 
 ```bash
 cd api
-npm install
+bun install
 cp .env.example .env    # or .env.local
-npm run dev             # tsx watch
+bun run dev             # tsx watch via bunx
 ```
 
 Production
 
 ```bash
-npm run build
-npm start
+bun run build
+bun run start
 ```
 
 Env loading order

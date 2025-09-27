@@ -26,8 +26,8 @@ Before creating an issue, please check if it already exists. When creating a new
    - Update documentation as needed
 
 3. **Test your changes**
-   - API: `cd api && npm install && npm run dev` (TypeScript via tsx watch)
-   - Client: `cd client && npm install && npm run dev`
+   - API: `cd api && bun install && bun run dev` (TypeScript via bunx tsx watch)
+   - Client: `cd client && bun install && bun run dev`
 
 4. **Commit your changes**
    - Use clear and meaningful commit messages
@@ -60,13 +60,13 @@ Before creating an issue, please check if it already exists. When creating a new
 ### Development Setup
 
 1. Clone the repository
-2. Install dependencies in each app: `cd api && npm install && cd ../client && npm install`
+2. Install dependencies in each app: `cd api && bun install && cd ../client && bun install`
 3. Configure env files
    - API: copy `api/.env.example` to `api/.env.local` (or `.env`) and fill values
    - Client: copy `client/.env.example` to `client/.env.local` and fill values
 4. Run the apps
-   - API: `cd api && npm run dev`
-   - Client: `cd client && npm run dev`
+   - API: `cd api && bun run dev`
+   - Client: `cd client && bun run dev`
 
 ### Testing
 

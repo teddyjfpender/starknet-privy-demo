@@ -22,6 +22,7 @@ starknet-privy-demo/
 
 ## Requirements
 
+- Bun 1.2.15+
 - Node.js 18+
 - A Privy App (App ID/Secret)
 - A Ready account class hash for your target network
@@ -32,20 +33,20 @@ API (backend)
 
 ```bash
 cd api
-npm install
+bun install
 cp .env.example .env    # or .env.local
 # Edit .env (see examples below)
-npm run dev
+bun run dev
 ```
 
 Client (frontend)
 
 ```bash
 cd client
-npm install
+bun install
 cp .env.example .env.local
 # Edit .env.local (see examples below)
-npm run dev
+bun run dev
 ```
 
 Access
