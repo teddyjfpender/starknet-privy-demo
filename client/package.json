@@ -1,33 +1,41 @@
 {
   "name": "starknet-ready-client",
-  "version": "1.0.0",
-  "description": "Next.js frontend for Starknet Ready Wallet deployment with Privy authentication",
+  "version": "2.0.0",
+  "description": "SvelteKit frontend for Starknet Ready Wallet deployment with Privy authentication",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "bunx next dev -p 3001",
-    "build": "bunx next build",
-    "start": "bunx next start -p 3001",
-    "lint": "bunx next lint",
-    "type-check": "bunx tsc --noEmit"
+    "prepare": "bunx svelte-kit sync",
+    "dev": "bunx vite dev --host 0.0.0.0 --port 3001",
+    "build": "bunx vite build",
+    "preview": "bunx vite preview --port 3001",
+    "lint": "bunx svelte-check --tsconfig ./tsconfig.json",
+    "type-check": "bunx svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
     "@privy-io/react-auth": "^1.88.4",
-    "@tanstack/react-query": "^5.0.0",
-    "next": "14.2.21",
-    "react-toastify": "^10.0.5",
+    "@skeletonlabs/skeleton": "^3.0.0",
+    "bits-ui": "^0.20.0",
+    "buffer": "^6.0.3",
+    "process": "^0.11.10",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "util": "^0.12.5"
   },
   "devDependencies": {
+    "@sveltejs/adapter-auto": "^3.2.0",
+    "@sveltejs/kit": "^2.43.5",
     "@types/node": "^22.10.6",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "autoprefixer": "^10.4.20",
-    "eslint": "^8.57.0",
-    "eslint-config-next": "14.2.21",
     "postcss": "^8.4.49",
+    "svelte": "^5.0.0",
+    "svelte-check": "^4.0.5",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.7.2"
+    "tslib": "^2.8.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.3.0"
   },
   "packageManager": "bun@1.2.15"
 }

@@ -1,3 +1,8 @@
+import { env } from '$env/dynamic/public';
+
+const TX_BASE = (env.PUBLIC_EXPLORER_TX_BASE ?? 'https://sepolia.voyager.online/tx').replace(/\/+$/, '');
+const ADDRESS_BASE = (env.PUBLIC_EXPLORER_ADDR_BASE ?? 'https://sepolia.voyager.online/contract').replace(/\/+$/, '');
+
 export function formatStarknetAddress(addr: string | null | undefined): string | null {
   if (!addr) return null
   let s = addr.toLowerCase()
@@ -8,13 +13,9 @@ export function formatStarknetAddress(addr: string | null | undefined): string |
 }
 
 export function txExplorerUrl(txHash: string): string {
-  const base = process.env.NEXT_PUBLIC_EXPLORER_TX_BASE || 'https://sepolia.voyager.online/tx'
-  const clean = base.endsWith('/') ? base.slice(0, -1) : base
-  return `${clean}/${txHash}`
+  return `${TX_BASE}/${txHash}`
 }
 
 export function addressExplorerUrl(address: string): string {
-  const base = process.env.NEXT_PUBLIC_EXPLORER_ADDR_BASE || 'https://sepolia.voyager.online/contract'
-  const clean = base.endsWith('/') ? base.slice(0, -1) : base
-  return `${clean}/${address}`
+  return `${ADDRESS_BASE}/${address}`
 }

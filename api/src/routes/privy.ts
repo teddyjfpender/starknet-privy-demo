@@ -143,6 +143,7 @@ router.get("/counter", async (req: Request, res: Response) => {
     const contract =
       contractParam ||
       process.env.COUNTER_CONTRACT_ADDRESS ||
+      process.env.PUBLIC_CONTRACT_ADDRESS ||
       process.env.NEXT_PUBLIC_CONTRACT_ADDRESS ||
       "";
     if (!contract)
@@ -153,6 +154,7 @@ router.get("/counter", async (req: Request, res: Response) => {
       contractAddress: contract,
       entrypoint:
         process.env.COUNTER_ENTRYPOINT_GET ||
+        process.env.PUBLIC_CONTRACT_ENTRY_POINT_GET_COUNTER ||
         process.env.NEXT_PUBLIC_CONTRACT_ENTRY_POINT_GET_COUNTER ||
         "get_counter",
       calldata: [user],
@@ -272,6 +274,7 @@ router.post("/increase-counter", async (req: Request, res: Response) => {
     const target =
       contractAddress ||
       process.env.COUNTER_CONTRACT_ADDRESS ||
+      process.env.PUBLIC_CONTRACT_ADDRESS ||
       process.env.NEXT_PUBLIC_CONTRACT_ADDRESS;
     if (!target)
       return res.status(400).json({ error: "contractAddress is required" });
@@ -317,7 +320,10 @@ router.post("/increase-counter", async (req: Request, res: Response) => {
       const call = {
         contractAddress: target,
         entrypoint:
-          process.env.COUNTER_ENTRYPOINT_INCREASE || "increase_counter",
+          process.env.COUNTER_ENTRYPOINT_INCREASE ||
+          process.env.PUBLIC_CONTRACT_ENTRY_POINT_INCREASE_COUNTER ||
+          process.env.NEXT_PUBLIC_CONTRACT_ENTRY_POINT_INCREASE_COUNTER ||
+          "increase_counter",
         calldata: [],
       } as any;
       const paymasterDetails: any = isSponsored

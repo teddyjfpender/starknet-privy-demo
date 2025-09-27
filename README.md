@@ -5,7 +5,7 @@ Minimal full‑stack demo for creating Privy wallets and deploying Argent Ready 
 The project is split into two independent apps:
 
 - api/ – Express backend (port 3000). Handles Privy server calls and Starknet account deployment via starknet.js.
-- client/ – Next.js frontend (port 3001). Handles login via Privy and simple wallet actions.
+- client/ – SvelteKit frontend (port 3001) styled with Skeleton + Bits UI. Handles login via Privy and simple wallet actions.
 
 ## Project Structure
 
@@ -15,8 +15,8 @@ starknet-privy-demo/
 │  ├─ server.ts        # App entry
 │  ├─ src/             # Routes, libs, middleware
 │  └─ .env.example     # API env template
-└─ client/             # Next.js frontend (Privy auth)
-   ├─ src/             # Pages and components
+└─ client/             # SvelteKit frontend (Privy auth)
+   ├─ src/             # Routes, components, stores
    └─ .env.example     # Client env template
 ```
 
@@ -88,19 +88,19 @@ COUNTER_ENTRYPOINT_INCREASE=increase_counter
 Client minimal .env.local
 
 ```env
-NEXT_PUBLIC_PRIVY_APP_ID=your_privy_app_id
-NEXT_PUBLIC_API_URL=http://localhost:3000  # no trailing slash
+PUBLIC_PRIVY_APP_ID=your_privy_app_id
+PUBLIC_API_URL=http://localhost:3000  # no trailing slash
 
 # Counter (UI uses this if API did not set COUNTER_CONTRACT_ADDRESS)
-NEXT_PUBLIC_CONTRACT_ADDRESS=0x...
+PUBLIC_CONTRACT_ADDRESS=0x...
 
 # Optional explorer bases (defaults to Voyager Sepolia)
-# NEXT_PUBLIC_EXPLORER_TX_BASE=https://sepolia.voyager.online/tx
-# NEXT_PUBLIC_EXPLORER_ADDR_BASE=https://sepolia.voyager.online/contract
+# PUBLIC_EXPLORER_TX_BASE=https://sepolia.voyager.online/tx
+# PUBLIC_EXPLORER_ADDR_BASE=https://sepolia.voyager.online/contract
 
 # Optional: Privy login methods (comma-separated; defaults to email only)
 # e.g., email,google or email,google,twitter,discord
-# NEXT_PUBLIC_PRIVY_LOGIN_METHODS=email
+# PUBLIC_PRIVY_LOGIN_METHODS=email
 ```
 
 Environment loading for API

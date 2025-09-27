@@ -1,0 +1,10 @@
+import { Buffer } from 'buffer';
+import process from 'process';
+
+if (typeof window !== 'undefined' && !(window as any).Buffer) {
+  (window as any).Buffer = Buffer;
+}
+
+if (typeof window !== 'undefined' && !(window as any).process) {
+  (window as any).process = process;
+}

@@ -48,6 +48,7 @@ Before creating an issue, please check if it already exists. When creating a new
 ### Code Standards
 
 - API uses TypeScript. New files under `api/src/**` should be `.ts`.
+- Client uses SvelteKit with Skeleton + Bits UI. Prefer `*.svelte` components, colocated stores, and TypeScript.
 - Follow existing formatting; keep functions small and focused.
 - Handle errors with clear messages returned to the client.
 

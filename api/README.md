@@ -48,9 +48,9 @@ Optional
 - COUNTER_ENTRYPOINT_GET – overrides read entrypoint name (default get_counter)
 - COUNTER_ENTRYPOINT_INCREASE – overrides write entrypoint name (default increase_counter)
   - For convenience, the API also falls back to client envs if present:
-    - NEXT_PUBLIC_CONTRACT_ADDRESS
-    - NEXT_PUBLIC_CONTRACT_ENTRY_POINT_GET_COUNTER
-    - NEXT_PUBLIC_CONTRACT_ENTRY_POINT_INCREASE_COUNTER
+    - PUBLIC_CONTRACT_ADDRESS (legacy: NEXT_PUBLIC_CONTRACT_ADDRESS)
+    - PUBLIC_CONTRACT_ENTRY_POINT_GET_COUNTER (legacy: NEXT_PUBLIC_CONTRACT_ENTRY_POINT_GET_COUNTER)
+    - PUBLIC_CONTRACT_ENTRY_POINT_INCREASE_COUNTER (legacy: NEXT_PUBLIC_CONTRACT_ENTRY_POINT_INCREASE_COUNTER)
 
 Paymaster (optional)
 
